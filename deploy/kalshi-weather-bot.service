@@ -1,0 +1,22 @@
+[Unit]
+Description=Kalshi Weather Trading Bot (continuous loop)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/kalshi-weather-bot
+ExecStart=%h/kalshi-weather-bot/.venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=30
+
+# Load secrets from .env
+EnvironmentFile=%h/kalshi-weather-bot/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kalshi-weather-bot
+
+[Install]
+WantedBy=default.target

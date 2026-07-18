@@ -1,0 +1,17 @@
+.env
+*.pem
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-journal
+*.log
+data/
+reports/
+reference/
+KILL
+.pytest_cache/
+.omc/
+CLAUDE.md
+AGENTS.md

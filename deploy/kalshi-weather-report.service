@@ -1,0 +1,16 @@
+[Unit]
+Description=Kalshi Weather Bot — Daily Report Generator
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/kalshi-weather-bot
+ExecStart=%h/kalshi-weather-bot/.venv/bin/python -m src.reports.daily
+
+# Load secrets from .env
+EnvironmentFile=%h/kalshi-weather-bot/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kalshi-weather-report

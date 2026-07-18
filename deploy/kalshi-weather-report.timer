@@ -1,0 +1,11 @@
+[Unit]
+Description=Kalshi Weather Bot — Daily Report at 08:00 UTC
+Requires=kalshi-weather-report.service
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 UTC
+Persistent=true
+Unit=kalshi-weather-report.service
+
+[Install]
+WantedBy=timers.target
